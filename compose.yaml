@@ -1,10 +1,34 @@
+secrets:
+  unitus_rpc_user:
+    environment: UNITUS_RPC_USER
+  unitus_rpc_password:
+    environment: UNITUS_RPC_PASSWORD
+
 services:
   unitus:
-    image: ghcr.io/arqop/unitus:v13.15.1
+    image: ghcr.io/arqop/unitus:v13.15.1-arqop1
     restart: unless-stopped
     user: "10001:10001"
+    environment:
+      RPC_DAEMON: /usr/local/bin/unitusd
+      RPC_CONF_FILE: /home/unitus/.unitus/unitus.conf
+    secrets:
+      - source: unitus_rpc_user
+        target: rpc_user
+      - source: unitus_rpc_password
+        target: rpc_password
     ports:
       - "50605:50605"
     volumes:
       - ./unitus-data:/home/unitus/.unitus
-      - ./unitus.conf:/home/unitus/.unitus/unitus.conf:ro
+      - ./unitus.conf:/home/unitus/.unitus/unitus.conf:rw
+    networks:
+      unitus_rpc_backend:
+        ipv4_address: 10.240.24.2
+
+networks:
+  unitus_rpc_backend:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: "10.240.24.0/24"

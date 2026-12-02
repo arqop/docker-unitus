@@ -11,9 +11,10 @@ COPY --from=fetch /tmp/bin/cli /usr/local/bin/unitus-cli
 COPY licenses/upstream-COPYING /usr/share/doc/unitus/upstream-COPYING
 ENV HOME=/home/unitus
 WORKDIR /home/unitus
+COPY --chmod=755 docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 USER 10001:10001
 VOLUME ["/home/unitus/.unitus"]
 EXPOSE 50605
 HEALTHCHECK --interval=5m --timeout=10s --start-period=2m --retries=3 CMD unitus-cli -datadir=/home/unitus/.unitus getblockcount >/dev/null || exit 1
-ENTRYPOINT ["unitusd"]
+ENTRYPOINT ["/usr/local/bin/docker-entrypoint.sh"]
 CMD ["-datadir=/home/unitus/.unitus", "-conf=/home/unitus/.unitus/unitus.conf", "-printtoconsole"]
