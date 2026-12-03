@@ -21,7 +21,6 @@ services:
       - "50605:50605"
     volumes:
       - ./unitus-data:/home/unitus/.unitus
-      - ./unitus.conf:/home/unitus/.unitus/unitus.conf:rw
     networks:
       unitus_rpc_backend:
         ipv4_address: 10.240.24.2
