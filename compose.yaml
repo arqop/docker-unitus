@@ -28,6 +28,7 @@ services:
 networks:
   unitus_rpc_backend:
     driver: bridge
+    enable_ipv6: true
     ipam:
       config:
         - subnet: "10.240.24.0/24"
